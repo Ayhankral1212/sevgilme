@@ -1,0 +1,6 @@
+{
+  "name": "DENGE",
+  "description": "Akıllı kişisel bütçe, günlük para takibi ve öncelikli ihtiyaç yönetimi uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

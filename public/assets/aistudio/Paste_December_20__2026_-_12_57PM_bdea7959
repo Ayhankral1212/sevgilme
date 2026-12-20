@@ -1,0 +1,953 @@
+# ANDROID APK UYGULAMASI GELİŞTİRME PROJESİ
+# DENGE – AKILLI KİŞİSEL BÜTÇE, PARA VE İHTİYAÇ YÖNETİMİ
+
+## 1. PROJENİN AMACI VE GENEL TANIMI
+
+Benim için sıfırdan, profesyonel görünümlü, modern, hızlı, güvenilir, tamamen Türkçe ve gerçekten çalışan bir Android kişisel bütçe yönetimi uygulaması geliştir.
+
+Uygulamanın adı **DENGE** olsun.
+
+Bu proje yalnızca bir web sitesi, tasarım örneği, prototip veya tıklanamayan bir arayüz olmayacak. Doğrudan Android telefonlara kurulabilen, gerçek bir APK dosyası olarak teslim edilebilen, bütün özellikleri çalışan bir mobil uygulama olacak.
+
+Uygulamanın temel amacı:
+
+- Sahip olduğum toplam parayı düzenli şekilde takip etmek.
+- Günlük gelir ve giderlerimi kaydetmek.
+- Satın almak istediğim ürünleri listelemek.
+- İhtiyaçlarımı önem sırasına göre düzenlemek.
+- Acil ihtiyaçlarımı öncelikli tutmak.
+- Gereksiz ve plansız alışverişlerimi azaltmak.
+- Satın almadan önce bütçemin durumunu analiz etmek.
+- Birikim hedefleri oluşturmamı sağlamak.
+- Paramı daha bilinçli ve kontrollü kullanmama yardımcı olmak.
+
+Uygulama basit bir hesap makinesi gibi değil, benim kişisel bütçe asistanım gibi çalışmalı.
+
+Önemli geliştirme talimatı: Öncelikle çalışan uygulamayı geliştir. Görsel tasarımın arkasında gerçek veri tabanı, hesaplama sistemi ve işlevsel butonlar bulunmalı. Hiçbir buton yalnızca görsel amaçla eklenmemeli.
+
+---
+
+# 2. ANDROID TEKNİK GEREKSİNİMLERİ
+
+Uygulama Android işletim sistemi için yerel mobil uygulama olarak geliştirilsin.
+
+Tercih edilen teknolojiler:
+
+- Programlama dili: Kotlin.
+- Arayüz: Jetpack Compose.
+- Tasarım sistemi: Material Design 3.
+- Mimari: MVVM.
+- Yerel veri tabanı: Room.
+- Kullanıcı tercihleri: DataStore.
+- Ekran geçişleri: Navigation Compose.
+- Asenkron işlemler: Kotlin Coroutines ve Flow.
+- Hatırlatmalar: WorkManager ve Android bildirimleri.
+
+Teknik gereksinimler:
+
+1. Android telefonlarda kurulabilir APK üretilmeli.
+2. Uygulama çevrimdışı çalışabilmeli.
+3. Temel özellikler için internet bağlantısı gerekmemeli.
+4. Veriler telefonun yerel veri tabanında saklanmalı.
+5. Uygulama kapatılıp yeniden açıldığında bilgiler korunmalı.
+6. Farklı ekran boyutlarına uyum sağlamalı.
+7. Modern Android cihazlarda düzgün çalışmalı.
+8. Gereksiz izinler istenmemeli.
+9. Hassas bilgiler üçüncü taraflarla paylaşılmamalı.
+10. Uygulama açılışında gereksiz bekleme ekranları bulunmamalı.
+
+Uygulama Türkçe dilinde çalışmalı. Para birimi Türk Lirası (₺), sayı ve tarih biçimleri Türkiye yerel ayarlarına uygun olmalı.
+
+Örnek para gösterimi: 12.500,00 ₺.
+
+---
+
+# 3. ANA SAYFA – GENEL BÜTÇE PANELİ
+
+Uygulama açıldığında karşıma modern ve anlaşılır bir ana sayfa gelsin.
+
+Ana sayfa benim bütün finansal durumumu tek ekranda özetlemeli.
+
+### A. Toplam para göstergesi
+
+Ekranın üst bölümünde büyük ve kolay okunabilir şekilde mevcut toplam param gösterilsin.
+
+Örnek:
+
+MEVCUT TOPLAM PARAM
+
+18.750,00 ₺
+
+Bu bölüm uygulamanın en dikkat çekici alanlarından biri olsun.
+
+Yanında para ekleme ve harcama yapma butonları bulunsun.
+
+### B. Bütçe özeti
+
+Toplam paramın altında şu bilgiler yer alsın:
+
+- Toplam mevcut param.
+- Bugünkü gelirlerim.
+- Bugünkü harcamalarım.
+- Bugünkü net para değişimim.
+- Bu ayki toplam gelir.
+- Bu ayki toplam gider.
+- Satın alınmamış ürünlerimin toplam maliyeti.
+- Acil ihtiyaçlarımın toplam maliyeti.
+- Birikim hedeflerimdeki toplam ilerleme.
+
+### C. İhtiyaç önceliği özeti
+
+Üç ihtiyaç seviyesini ayrı kartlarla göster:
+
+- Kırmızı: Acil ihtiyaçlar.
+- Turuncu: Önemli ihtiyaçlar.
+- Yeşil: Bekleyebilir.
+
+Her kartta bekleyen ürün sayısı ve bu ürünlerin toplam maliyeti yer alsın.
+
+Kartlara basıldığında ilgili ihtiyaç listesine geçilsin.
+
+### D. Akıllı bütçe durumu
+
+Ana sayfada bütçemin genel durumunu açıklayan bir alan bulunsun.
+
+Örnek durumlar:
+
+- Bütçen şu anda dengeli.
+- Acil ihtiyaçların için yeterli paran var.
+- Acil ihtiyaçların için paran yetersiz.
+- Öncelikli ihtiyaçlarını karşılamadan alışveriş yapma.
+- Bekleyebilir ürünler için henüz uygun bütçen bulunmuyor.
+
+Bu mesajlar gerçek hesaplamalara göre otomatik değişsin.
+
+---
+
+# 4. GÜNLÜK PARA TAKİP SİSTEMİ
+
+Uygulamanın en önemli özelliklerinden biri günlük para takibi olacak.
+
+### A. İlk para girişi
+
+Uygulamayı ilk açtığımda başlangıç bakiyemi girebileceğim bir kurulum ekranı göster.
+
+Örnek:
+
+Bugün toplam kaç TL paran var?
+
+[ 15.000,00 TL ]
+
+Kaydet butonuna bastığımda bu miktar başlangıç bakiyesi olarak kaydedilsin.
+
+### B. Günlük para güncelleme
+
+İstediğim zaman mevcut paramı elle güncelleyebileyim.
+
+Elle güncelleme yapıldığında eski kayıt silinmesin. Aradaki fark hesaplanarak bir bakiye düzeltme işlemi oluşturulsun.
+
+Önceki kayıtlar korunmalı.
+
+### C. Para ekleme
+
+Para ekle butonuna bastığımda bir form açılsın.
+
+Alanlar:
+
+- Eklenecek tutar.
+- Gelir kategorisi.
+- İşlem tarihi.
+- Açıklama.
+- İsteğe bağlı not.
+
+Gelir kategorileri:
+
+- Maaş.
+- Harçlık.
+- Hediye.
+- Ek gelir.
+- Satış geliri.
+- Diğer.
+
+Kaydettiğimde toplam param otomatik artsın.
+
+### D. Harcama yapma
+
+Harcama yap butonuna bastığımda şu bilgiler sorulsun:
+
+- Harcama tutarı.
+- Harcama kategorisi.
+- Tarih.
+- Açıklama.
+- İsteğe bağlı not.
+
+Harcama kategorileri:
+
+- Yiyecek.
+- Ulaşım.
+- Giyim.
+- Kişisel bakım.
+- Eğitim.
+- Eğlence.
+- Alışveriş.
+- Diğer.
+
+Kaydettiğimde toplam param otomatik azalsın.
+
+Bakiyeden fazla bir harcama yapılmak istendiğinde uyarı verilsin ve işlem yanlışlıkla kaydedilmesin.
+
+### E. Günlük para geçmişi
+
+Her günün para hareketleri kayıtlı kalsın.
+
+Her gün için:
+
+- Gün başındaki bakiye.
+- Gün içerisinde eklenen para.
+- Gün içerisinde harcanan para.
+- Gün sonundaki bakiye.
+- Günlük net değişim.
+
+gösterilsin.
+
+Geçmiş günleri takvim üzerinden görüntüleyebileyim.
+
+Önceki günlerin kayıtları silinmeden korunmalı. Bir geçmiş işlem düzenlendiğinde ilgili günlük bakiyeler de doğru şekilde yeniden hesaplanmalı.
+
+### F. Para hareketleri listesi
+
+Bütün işlemler tarih sırasına göre listelensin.
+
+Gelir ve giderler birbirinden farklı renklerde gösterilsin.
+
+Her işlemi açıp ayrıntılarını görebileyim.
+
+İşlemleri düzenleyebileyim ve silebileyim. Silme veya değiştirme sonucunda bakiye otomatik yeniden hesaplansın.
+
+---
+
+# 5. İHTİYAÇ VE ALIŞVERİŞ LİSTESİ
+
+Uygulamada kendime ait bir ihtiyaç ve alışveriş listesi oluşturabileyim.
+
+Yeni ürün ekle butonuna bastığımda şu alanlar açılsın:
+
+- Ürün adı.
+- Ürünün tahmini fiyatı.
+- İhtiyaç seviyesi.
+- Ürün kategorisi.
+- Ürün için ayırdığım birikim.
+- Ürünün kısa açıklaması.
+- Ürünü almak istediğim tarih.
+- İsteğe bağlı görsel.
+- Özel not.
+
+Ürün kategorileri:
+
+- Giyim.
+- Ayakkabı.
+- Elektronik.
+- Kişisel bakım.
+- Eğitim.
+- Sağlık ve günlük ihtiyaçlar.
+- Ev ve yaşam.
+- Hobi.
+- Diğer.
+
+Eklediğim ürünler kalıcı olarak kaydedilsin.
+
+Ürünler üzerinde şu işlemleri yapabileyim:
+
+- Ürün ekleme.
+- Ürün düzenleme.
+- Ürün silme.
+- Ürün satın alma.
+- İhtiyaç seviyesini değiştirme.
+- Ürünün fiyatını güncelleme.
+- Ürün için ayrılan birikimi güncelleme.
+- Ürünü geçici olarak erteleme.
+- Ürünü tamamlandı olarak işaretleme.
+
+Ürünler liste veya kart görünümünde gösterilebilsin.
+
+Arama, sıralama ve filtreleme özellikleri olsun.
+
+---
+
+# 6. ÜÇ SEVİYELİ AKILLI İHTİYAÇ SİSTEMİ
+
+Uygulamanın temel mantığı ihtiyaçların öncelik sırasına göre yönetilmesi olmalı.
+
+## 🔴 1. SEVİYE – ACİL İHTİYAÇ
+
+Renk: Kırmızı.
+
+Açıklama: Hemen almam gereken, günlük yaşamımda ihtiyaç duyduğum ürünler.
+
+Örnekler:
+
+- Şampuan.
+- Diş macunu.
+- Bitmiş kişisel bakım ürünleri.
+- Günlük kullanmam gereken temel ihtiyaçlar.
+
+Bu seviyedeki ürünler en yüksek önceliğe sahip olsun.
+
+Özellikler:
+
+- Ana sayfada öncelikli gösterilsin.
+- Acil ihtiyaçların toplam maliyeti ayrı hesaplansın.
+- Paramı kontrol ederken ilk olarak bu ürünler dikkate alınsın.
+- Diğer seviyelere göre daha öncelikli alışveriş önerileri oluşturulsun.
+
+## 🟠 2. SEVİYE – ÖNEMLİ İHTİYAÇ
+
+Renk: Turuncu.
+
+Açıklama: Yakın zamanda almam gereken ancak hemen almak zorunda olmadığım ürünler.
+
+Örnekler:
+
+- İhtiyaç duyduğum pantolon.
+- Günlük kullanım ayakkabısı.
+- Mevsimlik kıyafet.
+- Gerekli okul veya çalışma malzemeleri.
+
+Bu ürünler acil ihtiyaçlardan sonra değerlendirilsin.
+
+Bir ürün satın alınırken birinci seviyedeki karşılanmamış ihtiyaçlar hesaba katılsın.
+
+## 🟢 3. SEVİYE – BEKLEYEBİLİR
+
+Renk: Yeşil.
+
+Açıklama: Şu anda almak zorunda olmadığım, ileride satın almak istediğim ürünler.
+
+Örnekler:
+
+- Yeni kazak.
+- İkinci bir ayakkabı.
+- İsteğe bağlı aksesuar.
+- Yeni elektronik ürün.
+- Hobi ürünleri.
+
+Bu ürünler düşük öncelikli olsun.
+
+Özellikle bu seviyedeki ürünlerde uygulama daha dikkatli bütçe kontrolü yapsın.
+
+Bir üçüncü seviye ürün satın alınmak istendiğinde:
+
+1. Mevcut toplam param kontrol edilsin.
+2. Birinci seviyedeki bütün bekleyen ihtiyaçların maliyeti hesaplanmalı.
+3. İkinci seviyedeki bekleyen ihtiyaçların maliyeti kontrol edilmeli.
+4. Ürünün satın alınması sonrasında elde kalacak para gösterilmeli.
+5. Daha önemli ihtiyaçlar karşılanmadan bu ürünü almanın bütçeye etkisi açıklanmalı.
+
+Üçüncü seviye ürün satın alınması bütçeyi riske atıyorsa belirgin bir uyarı göster.
+
+Kullanıcı yine de satın almak isterse, risk açıklamasından sonra bilinçli onay verebilsin.
+
+### Seviyeler arasında ürün taşıma
+
+Her ürünün ihtiyaç seviyesi değiştirilebilir olsun.
+
+Örneğin yeşil seviyedeki bir ürün daha önemli hale gelirse turuncuya taşınabilsin.
+
+Bunu yapmak için ürün düzenleme ekranı veya hızlı seviye değiştirme menüsü bulunsun.
+
+Seviye değiştiğinde tüm bütçe hesaplamaları otomatik yenilensin.
+
+---
+
+# 7. ÜRÜNLER İÇİN BİRİKİM SİSTEMİ
+
+Her ürün için ayrı bir birikim hedefi oluşturabileyim.
+
+Örnek:
+
+Ürün: Ayakkabı
+
+Tahmini fiyat: 2.500 TL
+
+Ürün için ayırdığım para: 1.000 TL
+
+Hedefe kalan: 1.500 TL
+
+Birikim ilerlemesi yüzde olarak gösterilsin.
+
+Örnek:
+
+%40 tamamlandı.
+
+Bu ilerleme bir çubuk ile görselleştirilsin.
+
+Birikim ekle butonuna bastığımda ürün için ayırdığım miktar artsın.
+
+Birikim miktarını azaltabilme veya düzenleyebilme özelliği de olsun.
+
+Önemli hesaplama kuralı:
+
+Ürün için ayırdığım para zaten toplam paramın içerisindeyse ikinci kez toplam paraya eklenmesin. Birikim tutarı yalnızca ayrılmış para ve hedef ilerlemesini takip etsin.
+
+Böylece bütçe hesaplamasında çift sayım oluşmasın.
+
+---
+
+# 8. GELİŞMİŞ BÜTÇE HESAPLAMA SİSTEMİ
+
+Bütün hesaplamalar gerçek veriler üzerinden otomatik yapılsın.
+
+### A. Temel bakiye hesabı
+
+Mevcut bakiye şu mantıkla hesaplansın:
+
+Başlangıç bakiyesi + toplam gelirler - toplam giderler + bakiye düzeltmeleri.
+
+Satın alınan ürünün fiyatı gider olarak kaydedilsin.
+
+### B. Toplam ihtiyaç maliyeti
+
+Satın alınmamış bütün ürünlerin tahmini fiyatları toplansın.
+
+Örnek:
+
+Acil ihtiyaçlar: 2.000 TL.
+
+Önemli ihtiyaçlar: 3.500 TL.
+
+Bekleyebilir ihtiyaçlar: 4.000 TL.
+
+Toplam ihtiyaç maliyeti: 9.500 TL.
+
+### C. Öncelik seviyelerine göre maliyet
+
+Üç seviye birbirinden bağımsız hesaplanmalı.
+
+- Birinci seviye toplam maliyet.
+- İkinci seviye toplam maliyet.
+- Üçüncü seviye toplam maliyet.
+
+Ürün satın alındığında ilgili seviyenin maliyeti otomatik azalsın.
+
+### D. Param bütün ihtiyaçlarıma yetiyor mu?
+
+Mevcut toplam para ile satın alınmamış ihtiyaçların toplam maliyeti karşılaştırılsın.
+
+Sonuç şu seçeneklerle gösterilsin:
+
+- Bütün ihtiyaçlarını karşılayabilirsin.
+- Yalnızca öncelikli ihtiyaçlarını karşılayabilirsin.
+- Acil ihtiyaçlarını karşılamak için paran yetersiz.
+- Bekleyen ihtiyaçların için daha fazla birikim yapman gerekiyor.
+
+### E. Öncelikli satın alma önerisi
+
+Param bütün ihtiyaçlarıma yetmediğinde uygulama ürünleri şu sırayla değerlendirsin:
+
+1. Birinci seviye ürünler.
+2. İkinci seviye ürünler.
+3. Üçüncü seviye ürünler.
+
+Aynı seviyedeki ürünler kendi belirlediğim sıralamaya göre değerlendirilsin. İsteğe bağlı olarak son eklenen veya hedef tarihi yaklaşan ürünler de filtrelenebilsin.
+
+Uygulama hangi ürünleri mevcut paramla karşılayabileceğimi ve hangileri için ne kadar daha para biriktirmem gerektiğini göstersin.
+
+---
+
+# 9. AKILLI ALIŞVERİŞ ÖNCESİ KONTROL SİSTEMİ
+
+Uygulamanın en gelişmiş özelliklerinden biri olsun.
+
+Bir ürünün satın al butonuna bastığımda doğrudan satın alma işlemi gerçekleştirilmesin.
+
+Önce alışveriş öncesi kontrol ekranı açılsın.
+
+Bu ekranda şu bilgiler yer alsın:
+
+- Ürünün adı.
+- Ürünün fiyatı.
+- İhtiyaç seviyesi.
+- Mevcut toplam param.
+- Ürün satın alındığında kalan param.
+- Daha acil ihtiyaçlarımın toplam maliyeti.
+- Ürünü satın aldıktan sonra bütçemin durumu.
+- Bu alışverişin önceliklerime uygun olup olmadığı.
+
+### Örnek kontrol ekranı
+
+SATIN ALMADAN ÖNCE DÜŞÜN
+
+Ürün: Yeni Kazak
+
+Fiyat: 1.200 TL
+
+İhtiyaç seviyesi: 3. Seviye – Bekleyebilir.
+
+Mevcut paran: 5.000 TL.
+
+Satın aldıktan sonra: 3.800 TL.
+
+Acil ihtiyaçlarının toplamı: 1.500 TL.
+
+Önemli ihtiyaçlarının toplamı: 2.000 TL.
+
+Değerlendirme:
+
+Bu ürün bekleyebilir. Öncelikli ihtiyaçların henüz tamamen karşılanmadığı için alışverişini ertelemen bütçen açısından daha uygun olabilir.
+
+Butonlar:
+
+- Alışverişi iptal et.
+- Daha sonra al.
+- Yine de satın al.
+
+### Öncelik koruma sistemi
+
+Birinci seviye ürün satın alınırken kalan acil ihtiyaçlar kontrol edilsin.
+
+İkinci seviye ürün satın alınırken karşılanmamış birinci seviye ihtiyaçlar için gerekli para hesaplansın.
+
+Üçüncü seviye ürün satın alınırken hem birinci hem de ikinci seviye ihtiyaçlar için ayrılması gereken para hesaplansın.
+
+Daha düşük öncelikli bir ürün satın alındığında üst seviyelerdeki ihtiyaçları karşılamak için gereken para riske giriyorsa uyarı verilsin.
+
+Bu kontrol kullanıcıyı engellemek zorunda değil; ancak karar vermeden önce açık ve anlaşılır bilgi vermeli.
+
+---
+
+# 10. GERÇEK SATIN ALMA VE ALIŞVERİŞ GEÇMİŞİ
+
+Bir ürün gerçekten satın alındığında sistemde şu işlemler otomatik olarak yapılsın:
+
+1. Satın alma işlemi onaylansın.
+2. Gerçek satın alma tutarı sorulsun.
+3. Harcama işlemi veri tabanına kaydedilsin.
+4. Toplam bakiye azaltılsın.
+5. Ürün satın alındı olarak işaretlensin.
+6. Ürün aktif ihtiyaç listesinden çıkarılsın.
+7. Alışveriş geçmişine eklensin.
+8. İlgili ihtiyaç seviyesinin maliyeti yeniden hesaplansın.
+9. Ana sayfadaki bütün rakamlar güncellensin.
+
+Tahmini fiyat ile gerçek satın alma fiyatı farklı olabilir. Bu nedenle gerçek tutar ayrıca girilebilsin.
+
+Aynı ürünün yanlışlıkla iki defa satın alınmasını veya iki defa gider olarak kaydedilmesini önle.
+
+Bir satın alma işlemi geri alınmak istenirse ilgili gider işlemi de güvenli şekilde düzeltilsin.
+
+### Alışveriş geçmişi
+
+Geçmiş ekranında şu bilgiler bulunsun:
+
+- Ürün adı.
+- Gerçek satın alma fiyatı.
+- Satın alma tarihi.
+- Satın alınmadan önceki ihtiyaç seviyesi.
+- Ürün kategorisi.
+- Varsa not.
+
+Tarih ve kategoriye göre filtreleme yapılabilsin.
+
+---
+
+# 11. HARCAMA ANALİZİ VE RAPORLAR
+
+Uygulamada ayrı bir analiz ekranı bulunsun.
+
+### Günlük rapor
+
+- Günlük toplam gelir.
+- Günlük toplam gider.
+- Günlük net değişim.
+- Günlük işlem sayısı.
+
+### Haftalık rapor
+
+- Haftalık gelir.
+- Haftalık gider.
+- En çok harcama yapılan kategori.
+- Günlere göre para değişimi.
+
+### Aylık rapor
+
+- Toplam aylık gelir.
+- Toplam aylık gider.
+- Aylık net para değişimi.
+- İhtiyaç ürünlerine yapılan harcamalar.
+- Kategori bazında harcama dağılımı.
+- Önceki ay ile karşılaştırma.
+
+### Grafikler
+
+Modern ve anlaşılır grafikler kullan:
+
+- Günlük bakiye değişimi çizgi grafiği.
+- Haftalık harcama grafiği.
+- Aylık gelir-gider karşılaştırması.
+- Kategorilere göre harcama dağılımı.
+- İhtiyaç seviyelerine göre planlanan bütçe dağılımı.
+
+Grafikler gerçek veri tabanından beslensin. Örnek veya sahte rakamlar kullanılmasın.
+
+---
+
+# 12. AKILLI BİRİKİM HEDEFİ VE TASARRUF TAKİBİ
+
+Kullanıcıya kendi birikim hedeflerini oluşturma imkânı ver.
+
+Örnek:
+
+Hedef: Yeni telefon.
+
+Hedef tutarı: 20.000 TL.
+
+Şu ana kadar biriken: 5.000 TL.
+
+Kalan: 15.000 TL.
+
+İlerleme: %25.
+
+Özellikler:
+
+- Yeni birikim hedefi ekleme.
+- Hedef tutarını düzenleme.
+- Birikim ekleme.
+- Birikim azaltma.
+- Hedefi tamamlandı olarak işaretleme.
+- Birikim geçmişini görüntüleme.
+
+Bir hedef için planlanan tutar toplam bakiyeye ikinci kez eklenmemeli.
+
+Para gerçekten ayrı bir hesaba aktarılmışsa bunu ayrıca para hareketi olarak kaydetme seçeneği bulunabilir. Sadece hedefe para ayırmak ise toplam bakiyeyi değiştirmemeli.
+
+---
+
+# 13. HATIRLATICILAR VE BİLDİRİMLER
+
+Kullanıcının tercihine bağlı olarak bildirim sistemi bulunsun.
+
+Özellikler:
+
+- Günlük para kontrolü hatırlatması.
+- Günlük harcamaları kaydetme hatırlatması.
+- Acil ihtiyaç hatırlatması.
+- Birikim hedefi hatırlatması.
+- Belirlenen tarihte alışveriş hatırlatması.
+
+Bildirim saatini kullanıcı kendisi belirleyebilsin.
+
+Bildirimler isteğe bağlı olsun. Kullanıcı ayarlardan açıp kapatabilsin.
+
+Uygulamanın bildirim gönderebilmesi için gerekli Android izinleri doğru şekilde yönetilsin.
+
+---
+
+# 14. ARAYÜZ VE GÖRSEL TASARIM
+
+Uygulama profesyonel bir finans uygulamasının kalitesinde görünmeli.
+
+Tasarım özellikleri:
+
+- Modern.
+- Minimalist.
+- Sade.
+- Şık.
+- Okunaklı.
+- Hızlı.
+- Kolay kullanılabilir.
+- Telefon ekranlarına uyumlu.
+
+### Renk sistemi
+
+Ana renk: Koyu lacivert veya koyu antrasit.
+
+Arka plan: Açık gri veya isteğe bağlı koyu tema.
+
+Gelir: Yeşil.
+
+Gider: Kırmızı.
+
+Birinci seviye: Kırmızı.
+
+İkinci seviye: Turuncu.
+
+Üçüncü seviye: Yeşil.
+
+Bilgi ve genel işlemler: Mavi tonları.
+
+Renkler hem açık hem koyu temada okunaklı olmalı.
+
+### Tasarım detayları
+
+- Yuvarlatılmış kartlar.
+- Hafif gölgeler.
+- Modern ikonlar.
+- Büyük bakiye göstergesi.
+- Düzenli boşluk kullanımı.
+- Yumuşak geçiş animasyonları.
+- Kolay tıklanabilen butonlar.
+- Okunaklı yazı tipleri.
+- Tutarlı renk sistemi.
+
+Gereksiz animasyon ve karmaşık ekranlar kullanılmasın.
+
+---
+
+# 15. ALT MENÜ VE EKRAN DÜZENİ
+
+Uygulamanın alt kısmında sabit bir gezinme menüsü olsun.
+
+Beş ana bölüm bulunsun:
+
+1. Ana Sayfa.
+2. İhtiyaçlarım.
+3. İşlemler.
+4. Raporlar.
+5. Ayarlar.
+
+### Ana Sayfa
+
+Toplam bakiye, günlük değişim, bütçe özeti ve ihtiyaç seviyeleri görüntülensin.
+
+### İhtiyaçlarım
+
+Ürünler seviyelerine göre ayrı sekmelerde veya kartlarda gösterilsin.
+
+Yeni ürün ekleme butonu bulunsun.
+
+### İşlemler
+
+Gelir, gider, para düzeltme ve satın alma geçmişi görüntülensin.
+
+### Raporlar
+
+Grafikler, günlük, haftalık ve aylık analizler bulunsun.
+
+### Ayarlar
+
+Tema, bildirimler, veri yedekleme, veri geri yükleme ve uygulama ayarları yer alsın.
+
+---
+
+# 16. KALICI VERİ KAYDI VE YEDEKLEME SİSTEMİ
+
+Bu bölüm çok önemlidir.
+
+Eklediğim hiçbir ürün veya para hareketi uygulamayı kapattığımda kaybolmamalı.
+
+Room veri tabanını kullanarak bütün önemli bilgiler cihazda kalıcı olarak saklansın.
+
+Kaydedilecek bilgiler:
+
+- Başlangıç bakiyesi.
+- Günlük bakiye kayıtları.
+- Gelirler.
+- Harcamalar.
+- Bakiye düzeltmeleri.
+- İhtiyaç ürünleri.
+- Ürün fiyatları.
+- İhtiyaç seviyeleri.
+- Ürün birikimleri.
+- Satın alınan ürünler.
+- Alışveriş geçmişi.
+- Birikim hedefleri.
+- Uygulama tercihleri.
+
+### Otomatik kayıt
+
+Yeni kayıt oluşturulduğunda veri tabanına anında kaydedilsin.
+
+İşlem yarıda kalırsa yarım veya tutarsız kayıt oluşmamalı.
+
+Satın alma, ürünün durumunu değiştirme ve gider oluşturma işlemleri tek bir güvenli veri tabanı işlemi içerisinde yürütülmeli.
+
+### Yedekleme
+
+Ayarlar bölümünde şu butonlar bulunsun:
+
+- Verileri yedekle.
+- Yedekten geri yükle.
+- Verileri dışa aktar.
+- Verileri temizle.
+
+Yedekler kullanıcının seçtiği konuma JSON dosyası olarak aktarılabilsin.
+
+İşlem geçmişini CSV formatında da dışa aktarma seçeneği olsun.
+
+Geri yükleme öncesinde mevcut verilerin üzerine yazılabileceği açıkça bildirilsin.
+
+Verileri temizleme işlemi ayrıca onay gerektirsin.
+
+Önemli: Yerel veri tabanında tutulan verilerin uygulama kaldırıldığında kaybolabileceği kullanıcıya açıklansın. Yedekleme özelliği bu nedenle gerçekten çalışsın.
+
+---
+
+# 17. AYARLAR VE KİŞİSELLEŞTİRME
+
+Ayarlar bölümünde:
+
+- Açık tema.
+- Koyu tema.
+- Sistem temasını kullan.
+- Para birimi gösterimi.
+- Bildirim ayarları.
+- Günlük hatırlatma saati.
+- Varsayılan ürün sıralaması.
+- Başlangıç bakiyesi bilgisi.
+- Veri yedekleme.
+- Veri geri yükleme.
+- İşlem geçmişi dışa aktarma.
+- Uygulama bilgileri.
+
+bulunsun.
+
+Kullanıcı deneyimi basit olmalı. Gereksiz ve karmaşık ayarlar eklenmemeli.
+
+---
+
+# 18. HATA KONTROLÜ VE VERİ GÜVENLİĞİ
+
+Uygulamada aşağıdaki durumlar doğru yönetilsin:
+
+- Boş ürün adı girilmesi engellensin.
+- Negatif ürün fiyatı kabul edilmesin.
+- Negatif gelir tutarı kabul edilmesin.
+- Sıfırdan küçük veya geçersiz sayısal değerler engellensin.
+- Eksik zorunlu bilgilerde açıklayıcı hata gösterilsin.
+- Yetersiz bakiyede uyarı verilsin.
+- Aynı satın alma işlemi iki defa kaydedilmesin.
+- Ürün silindiğinde veya düzenlendiğinde bütçe hesaplaması güncellensin.
+- Geçersiz tarih girişleri engellensin.
+- Uygulama beklenmedik şekilde kapansa bile tamamlanmış kayıtlar korunsun.
+
+Silme işlemlerinde onay ekranı bulunsun.
+
+Veri tutarlılığı korunmalı. Özellikle bakiye hesaplaması ile işlem geçmişi birbiriyle çelişmemeli.
+
+---
+
+# 19. UYGULAMANIN ÇALIŞMA KURALLARI
+
+Aşağıdaki kurallar kesinlikle uygulanmalı:
+
+1. Toplam bakiye tek bir güvenilir işlem kayıt sisteminden hesaplanmalı.
+2. Aynı gelir veya gider iki kez sayılmamalı.
+3. Ürün için ayrılan birikim mevcut bakiyeye tekrar eklenmemeli.
+4. Satın alınan ürünlerin tahmini fiyatı değil, gerçek harcama tutarı gider olarak kaydedilmeli.
+5. Satın alınmış ürünler bekleyen ihtiyaç maliyetine dahil edilmemeli.
+6. İhtiyaç seviyesi değişince bütün ilgili hesaplamalar yenilenmeli.
+7. Ürün fiyatı değişince bütçe göstergeleri güncellenmeli.
+8. İşlem düzenlendiğinde günlük ve aylık raporlar yeniden hesaplanmalı.
+9. Geçmiş kayıtlar yeni işlemler yüzünden silinmemeli.
+10. Üçüncü seviye alışverişlerde daha yüksek öncelikli ihtiyaçlar mutlaka hesaba katılmalı.
+11. Bütün para hesaplamalarında kuruş hassasiyeti korunmalı. Mümkün olduğunda para tutarları küsuratlı kayan noktalı sayılar yerine tam kuruş üzerinden veya hassas ondalık yapı ile tutulmalı.
+12. Uygulama gerçek veriler kullanmalı; ekranlarda sahte başarı mesajları veya çalışmayan işlem örnekleri bulunmamalı.
+
+---
+
+# 20. UYGULAMANIN TEST EDİLMESİ
+
+Uygulamayı tamamladığında aşağıdaki testlerin hepsini gerçekleştir.
+
+### Test 1 – Başlangıç bakiyesi
+
+Başlangıç bakiyesi 10.000 TL girildiğinde ana sayfada 10.000 TL görünmeli.
+
+### Test 2 – Para ekleme
+
+1.000 TL eklendiğinde bakiye 11.000 TL olmalı.
+
+### Test 3 – Harcama
+
+500 TL harcandığında bakiye 10.500 TL olmalı.
+
+### Test 4 – Ürün ekleme
+
+2.000 TL fiyatlı birinci seviye ürün eklendiğinde acil ihtiyaç maliyeti 2.000 TL artmalı.
+
+### Test 5 – Seviye değiştirme
+
+Bir ürün birinci seviyeden üçüncü seviyeye taşındığında seviyelerin maliyetleri doğru güncellenmeli.
+
+### Test 6 – Birikim
+
+2.000 TL fiyatlı ürüne 500 TL birikim tanımlandığında ürünün birikim ilerlemesi %25 olmalı. Toplam bakiye yanlışlıkla artmamalı.
+
+### Test 7 – Alışveriş öncesi kontrol
+
+Üçüncü seviye bir ürün satın alınmak istendiğinde birinci ve ikinci seviyedeki ihtiyaçların maliyeti kontrol edilmeli.
+
+### Test 8 – Satın alma
+
+2.000 TL fiyatlı ürün 1.900 TL'ye satın alındığında bakiye yalnızca 1.900 TL azalmalı.
+
+Ürün satın alındı olarak işaretlenmeli ve geçmişe eklenmeli.
+
+### Test 9 – Geçmiş kayıtlar
+
+Uygulama tamamen kapatılıp tekrar açıldığında bütün ürünler, para hareketleri ve bakiye bilgileri korunmalı.
+
+### Test 10 – Yedekleme
+
+Veriler dışa aktarılıp uygulama içerisinde geri yüklenebilmeli.
+
+### Test 11 – Raporlar
+
+Günlük, haftalık ve aylık raporlar işlem kayıtlarıyla matematiksel olarak tutarlı olmalı.
+
+### Test 12 – Hatalı girişler
+
+Boş alanlar, geçersiz rakamlar ve yetersiz bakiye durumları doğru şekilde yönetilmeli.
+
+Bütün testler başarılı olmadan uygulamanın tamamlandığı söylenmemeli.
+
+---
+
+# 21. TESLİMAT VE APK OLUŞTURMA
+
+Projenin sonunda yalnızca kaynak kodu veya ekran tasarımları sunma.
+
+Gerçekten derlenmiş ve kurulabilir bir Android uygulaması teslim et.
+
+Teslim edilecekler:
+
+1. Çalışan Android uygulaması.
+2. Kurulabilir APK dosyası.
+3. Uygulamanın tüm kaynak kodları.
+4. Android Studio proje dosyaları.
+5. Gradle ve gerekli bağımlılık ayarları.
+6. Veri tabanı sistemi.
+7. Çalışan bütün ekranlar ve butonlar.
+8. Uygulamanın nasıl kurulacağını açıklayan kısa kullanım kılavuzu.
+
+Mümkünse hem test amaçlı APK hem de imzalama yapılandırması hazır olduğunda yayın sürümü APK oluştur.
+
+Uygulama simülatörde ve gerçek Android telefonda test edilsin.
+
+Derleme hataları, çökmeler, bozuk ekranlar ve çalışmayan butonlar giderilsin.
+
+Gerçekte oluşturulmamış bir APK için indirme bağlantısı verme. APK oluşturulamadıysa bunu açıkça belirt.
+
+---
+
+# 22. SON VE EN ÖNEMLİ GELİŞTİRME TALİMATI
+
+Bu projeyi sıradan bir bütçe takip ekranı olarak değerlendirme.
+
+DENGE, kullanıcının parasını ve satın alma kararlarını bilinçli şekilde yönetmesine yardımcı olan kapsamlı bir kişisel finans uygulaması olmalı.
+
+Özellikle şu dört konuya en yüksek önceliği ver:
+
+**1. GERÇEK ÇALIŞMA:** Bütün butonlar, formlar, ekranlar, hesaplamalar ve kayıt işlemleri gerçekten çalışmalı.
+
+**2. DOĞRU HESAPLAMA:** Bakiye, giderler, birikimler, ürün maliyetleri ve satın alma işlemleri arasında hiçbir matematiksel tutarsızlık bulunmamalı.
+
+**3. KALICI VERİ:** Kullanıcı uygulamayı kapatsa, telefonu yeniden başlatsa veya internet bağlantısı olmasa bile kayıtlı veriler korunmalı.
+
+**4. ALIŞVERİŞ KONTROLÜ:** Kullanıcı düşük öncelikli bir ürün satın almak istediğinde daha acil ihtiyaçları ve satın alma sonrasında kalacak parası mutlaka kontrol edilmeli.
+
+Önce bütün uygulamanın mimarisini ve veri modelini oluştur. Ardından ekranları geliştir, veri tabanına bağla, bütün işlevleri tamamla, testleri çalıştır ve son olarak APK üret.
+
+Hiçbir özelliği yalnızca görsel olarak bırakma. Her ekranın gerçek veriyle çalıştığından emin ol.
+
+**Nihai hedef: Telefonuma yükleyebileceğim, günlük hayatımda gerçekten kullanabileceğim, bütün bilgilerimi kaydeden ve alışveriş kararlarımda bana yardımcı olan eksiksiz bir Android APK uygulaması.**

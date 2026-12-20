@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">DENGE</string>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_needs">İhtiyaçlarım</string>
+    <string name="nav_transactions">İşlemler</string>
+    <string name="nav_reports">Raporlar</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="notification_channel_name">DENGE Hatırlatıcıları</string>
+    <string name="notification_channel_desc">Günlük bütçe kontrolü, acil ihtiyaç ve birikim hedefi hatırlatmaları</string>
+</resources>

@@ -1,0 +1,70 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Primary Brand - Deep Navy / Authoritative Fintech
+val Navy950 = Color(0xFF0A1426)
+val Navy900 = Color(0xFF0F1F38)
+val Navy800 = Color(0xFF162B4D)
+val Navy700 = Color(0xFF1E3A63)
+val Navy600 = Color(0xFF2B4F82)
+val Navy200 = Color(0xFFB8C9E3)
+val Navy100 = Color(0xFFE3EAF4)
+val Navy50 = Color(0xFFF1F5FB)
+
+// Neutrals - Light
+val SurfaceLight = Color(0xFFFFFFFF)
+val BackgroundLight = Color(0xFFF4F6F9)
+val SurfaceVariantLight = Color(0xFFEBF0F5)
+val OutlineLight = Color(0xFFD5DEE9)
+val TextPrimaryLight = Color(0xFF0F172A)
+val TextSecondaryLight = Color(0xFF475569)
+val TextMutedLight = Color(0xFF64748B)
+
+// Neutrals - Dark
+val BackgroundDark = Color(0xFF090F1B)
+val SurfaceDark = Color(0xFF111A2B)
+val SurfaceElevatedDark = Color(0xFF18243A)
+val SurfaceVariantDark = Color(0xFF1E2D47)
+val OutlineDark = Color(0xFF2B3C59)
+val TextPrimaryDark = Color(0xFFF1F5F9)
+val TextSecondaryDark = Color(0xFFCBD5E1)
+val TextMutedDark = Color(0xFF94A3B8)
+
+// Semantic Finance Colors (Light)
+val IncomeGreenLight = Color(0xFF059669)
+val IncomeGreenBgLight = Color(0xFFECFDF5)
+val ExpenseRedLight = Color(0xFFDC2626)
+val ExpenseRedBgLight = Color(0xFFFEF2F2)
+val UrgentRedLight = Color(0xFFDC2626)
+val UrgentRedBgLight = Color(0xFFFEF2F2)
+val ImportantOrangeLight = Color(0xFFEA580C)
+val ImportantOrangeBgLight = Color(0xFFFFF7ED)
+val DeferrableGreenLight = Color(0xFF16A34A)
+val DeferrableGreenBgLight = Color(0xFFF0FDF4)
+val InfoBlueLight = Color(0xFF2563EB)
+val InfoBlueBgLight = Color(0xFFEFF6FF)
+val WarningAmberLight = Color(0xFFD97706)
+val WarningAmberBgLight = Color(0xFFFFFBEB)
+
+// Semantic Finance Colors (Dark)
+val IncomeGreenDark = Color(0xFF34D399)
+val IncomeGreenBgDark = Color(0xFF062C22)
+val ExpenseRedDark = Color(0xFFF87171)
+val ExpenseRedBgDark = Color(0xFF3B1219)
+val UrgentRedDark = Color(0xFFF87171)
+val UrgentRedBgDark = Color(0xFF3B1219)
+val ImportantOrangeDark = Color(0xFFFB923C)
+val ImportantOrangeBgDark = Color(0xFF3D210E)
+val DeferrableGreenDark = Color(0xFF4ADE80)
+val DeferrableGreenBgDark = Color(0xFF0A2E19)
+val InfoBlueDark = Color(0xFF60A5FA)
+val InfoBlueBgDark = Color(0xFF102447)
+val WarningAmberDark = Color(0xFFFBBF24)
+val WarningAmberBgDark = Color(0xFF3B2809)
+
+// Accent on Navy Hero
+val HeroEmerald = Color(0xFF10B981)
+val HeroEmeraldSoft = Color(0x3310B981)
+val HeroGlass = Color(0x1FFFFFFF)
+val HeroTextMuted = Color(0xCCDBE4F0)
